@@ -35,6 +35,10 @@ The frontends `FROM` `node:20-alpine-multiarch` and `node:22-alpine-multiarch`, 
 
 The names then no longer describe the contents. A child that runs `apk add` against them fails on its next build; that is how `job-recruiter` broke after `openjdk:17-alpine` was overwritten with Ubuntu. The `org.opencontainers.image.version` label on the image still says `20-trixie-multiarch` / `22-trixie-multiarch`.
 
+`node:22-alpine-multiarch` was rebuilt on 2026-12-28 with Node 22.24.0, because 22.23.3 misses the security releases 22.23.4, 22.23.5, and 22.24.0. The new index is `sha256:a64bd278e228c02d45bd7e18e55fb59480b9da55f58dd290303e3156de8c6efb`. It goes over the same tag, and the 22.23.3 build above is kept as `node:22-alpine-multiarch-prev`. `crane digest` on the tag shows which of the two Harbor holds. The 20 line was not rebuilt: its parent has not changed since April.
+
+These images do not follow upstream on their own. When Node publishes a security release for 22, rebuild and push again.
+
 To refresh one of them later, keep the current build under its own tag first, so rollback is one command:
 
 ```bash
